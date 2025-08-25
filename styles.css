@@ -1,0 +1,244 @@
+html,body{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    overflow-x: hidden;
+}
+
+.div{
+    box-sizing: border-box;
+    width: 100%;
+    padding: 10px;
+}
+
+.section-fullscreen{
+    width: 100%; 
+    height: 100vh;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+.header-container{
+    background-color: #12372A;
+    text-align: left;
+    position:relative;
+}
+
+.header-flex {
+    display: flex;
+    flex-direction: column;
+    align-items: center;      
+    justify-content: center;  
+    min-height: calc(100vh - 60px);
+}
+
+.heading-wrapper {          
+    text-align: left;         
+    width: auto;                
+    max-width: 1100px;          
+    padding: 0;
+    margin-left: 19vw;            
+}
+
+.scanner-container {
+    margin-left: -30vw;
+    margin-top: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 20px;
+    height: calc(100vh - 60px); /* Full height minus navbar */
+    overflow-y: hidden; /* Prevent independent scrolling */
+}
+
+#qr-reader {
+    width: 100%;
+    height: auto; /* Adjust height dynamically based on content */
+    max-height: calc(100vh - 60px); /* Prevent it from exceeding the viewport */
+    border: 4px solid #12372A;
+    border-radius: 16px;
+    background: #12372A;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+.navbar{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000; /* AI Assissted code */
+    justify-content: space-between;
+    background-color: #12372A;
+    padding: 10px;
+    color: black;
+    height: 60px;
+    box-shadow: inset 0 -2px 5px rgba(0,0,0,0.1);
+}
+
+.navbar ul{
+    display: flex;
+    justify-content: flex-end;
+    align-items:center;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    padding-right: 25vh;
+    gap: 20px;
+    width: 100%;
+}
+
+.navbar li:last-child {
+    margin-left: auto; /* Push logo to the far right */
+    margin-right: 0;
+}
+
+.navbar img {
+    height: 40px; /* Adjust as needed */
+    width: auto;
+    display: block;
+    padding-right: 20px;
+}
+
+.header-title{
+    color: #FBFADA;
+    font-size: 50px;
+    font-weight: bold;
+    margin: 0;
+    padding: 0;
+}
+
+.header-subnote{
+    color: #FBFADA;
+    font-size: 14px;
+    margin: 0;
+    padding: 0;
+}
+
+a{
+    text-decoration: none;
+    color: #FBFADA;
+    padding: 10px;
+    font-weight: bold;
+}
+
+section{
+    width: 100%;
+    height: 100vh;
+    text-align: center;
+    background-color: #fffcee;
+}
+
+.allergens-container {
+    position: fixed; /* Keep it fixed to the viewport */
+    top: 60px; /* Below the navbar */
+    right: 0;
+    width: 30%; /* Adjust width as needed */
+    height: calc(100vh - 60px); /* Full height minus navbar */
+    overflow-y: auto; /* Enable vertical scrolling */
+    padding: 20px;
+    background-color: #fffcee; /* Match the section background */
+    box-shadow: inset 0 -2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.allergens-container ul {
+    list-style: disc;
+    padding-left: 20px;
+    margin: 0;
+}
+
+.allergens-container li {
+    margin-bottom: 10px;
+    font-size: 16px;
+    color: #12372A;
+}
+
+.about-info{
+    color: #12372A;
+}
+
+/* Update styles to match the provided layout frame */
+.about-container {
+    display: flex;
+    flex-direction: row; /* Align items horizontally */
+    justify-content: space-evenly; /* Space out the boxes evenly */
+    align-items: center;
+    padding: 20px;
+    gap: 20px; /* Add spacing between boxes */
+    background-color: #fffcee;
+}
+
+
+.about_info {
+    flex: 0 0 22%; /* Ensure fixed width for each box */
+    text-align: center; /* Center-align text and content */
+    padding: 20px;
+    margin: 0;
+    border: 2px solid #12372A; /* Add border for boxed layout */
+    border-radius: 8px;
+    background-color: #fffcee; /* Match the section background */
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+.about_info img {
+    width: 50px; /* Adjust icon size */
+    height: auto;
+    margin-bottom: 10px; /* Space between icon and text */
+}
+
+.about_info h3 {
+    font-size: 18px;
+    color: #12372A;
+    margin-bottom: 10px;
+}
+
+.about_info p {
+    font-size: 14px;
+    color: #12372A;
+    margin-bottom: 10px;
+}
+
+.about_info a {
+    font-size: 14px;
+    color: #D32F2F; /* Highlight link */
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.contact{
+    background-color: rgb(204, 207, 207);
+}
+
+/* Ensure the grey background for About Us & Contact covers the entire screen */
+#about-contact {
+    background-color: #d3d3d3;
+    margin: 0;
+    padding: 20px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Add styles for About Us divs at the bottom of the home page */
+.about-container {
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    gap: 20px;
+    padding: 20px;
+    background-color: #fffcee;
+}   
+
+.about_info {
+    text-align: center;
+    padding: 20px;
+    border: 2px solid #12372A;
+    border-radius: 8px;
+    background-color: #fffcee;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+.bg{
+    background-image:url(bg-home-page.jpg) no-repeat center cover;
+}
