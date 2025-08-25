@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALLERAY</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://unpkg.com/html5-qrcode"></script>
+    <script src="/static/client.js"></script>
+</head>
+<body>
+    <div class="header-container section-fullscreen">
+        <header class="header-flex">
+
+            <!--NAVIGATION BAR-->
+
+            <nav class="navbar">
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about-contact">About</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><img src="Alleray_LOGO.jpg"></li>
+                </ul>
+            </nav>
+            <div>
+                <h1 class="header-title">ALLERAY</h1>
+                <p class="header-subnote">Your gateway to comprehensive allergy solutions.</p>
+            </div>
+            
+        </header>
+    </div>
+    
+    
+    <!--MAIN CONTENT -->
+
+    <div class="home-container section-fullscreen">
+        <section id="home" style="padding-bottom: 40px; padding-top: 80px;">
+            <h2>Home</h2>
+            <h2>BEST FOOD FOR YOUR TASTE.</h2>
+            <div class="scanner-container">
+                <button onclick="startScanner()">Scan QR Code</button>
+                <div id="qr-reader" style="width:300px; margin-top:20px;"></div>
+                <div id="qr-result"></div>
+                <div id="comparison-result" style="margin-top: 20px; font-size: 16px; color: #12372A;"></div>
+            </div>
+        </section>
+
+        
+
+        <div class="services-container section-fullscreen" style="padding-top: 80px;">
+            <section id="services">
+                <h2>Our Services</h2>
+                <p>Discover the services we offer at ALLERAY.</p>
+                <div class="about-container" style="display: flex; justify-content: space-evenly; align-items: center; gap: 20px; padding: 0 20px; box-sizing: border-box;">
+                    <div class="about_info" style="text-align: center; padding: 20px; border: 2px solid #12372A; border-radius: 8px; background-color: #fffcee; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);">
+                        <h3>Allergy Input</h3>
+                        <h4>Your Profile, Your Safety</h4>
+                        <p>Understand allergens better and stay safe.</p>
+                    </div>
+                    <div class="about_info" style="text-align: center; padding: 20px; border: 2px solid #12372A; border-radius: 8px; background-color: #fffcee; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);">
+                        <h3>Smart Food Scan</h3>
+                        <h4>Snap, Upload, Relax</h4>
+                        <p>Scan food items for allergens effortlessly.</p>
+                    </div>
+                    <div class="about_info" style="text-align: center; padding: 20px; border: 2px solid #12372A; border-radius: 8px; background-color: #fffcee; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);">
+                        <h3>Safety Check and Alerts</h3>
+                        <h4>Stay Alert, Stay Safe</h4>
+                        <p>Receive real-time alerts for allergen risks.</p>
+                    </div>
+                    <div class="about_info" style="text-align: center; padding: 20px; border: 2px solid #12372A; border-radius: 8px; background-color: #fffcee; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);">
+                        <h3>Safe Alternatives</h3>
+                        <h4>Eat what you love, Safely</h4>
+                        <p>Find allergen-free alternatives for your favorite foods.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <section id="contact" style="background-color: #d3d3d3; margin-top: -20px; padding-top: 80px;">
+            <h2>Contact Us</h2>
+            <p>Get in touch with the ALLERAY team.</p>
+            <a href="mailto:harshitpolarapu@gmail.com">
+                <button>Contact Us</button>
+            </a>
+        </section>
+    </div>
+
+    <script>
+    function startScanner() {
+        const qrReader = new Html5Qrcode("qr-reader");
+        qrReader.start(
+            { facingMode: "environment" },
+            { fps: 10, qrbox: 250 },
+            qrCodeMessage => {
+                document.getElementById('qr-result').innerText = "Scanned: " + qrCodeMessage;
+                qrReader.stop();
+            },
+        );
+    }
+
+    async function sendProductToServer(productName) {
+  try {
+    const resp = await fetch('/api/check_json', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ product: productName })
+    });
+    const json = await resp.json();
+    showResult(json);
+  } catch (err) {
+    console.error(err);
+    document.getElementById('qr-result').innerText = "Error contacting server.";
+  }
+}
+
+    function showResult(data) {
+    const elem = document.getElementById('qr-result');
+    if (!elem) return;
+    if (data.error) {
+        elem.innerText = "Error: " + data.error;
+        return;
+    }
+    let html = `<strong>Product:</strong> ${data.product}<br><br>`;
+    html += `<strong>Ingredients:</strong><br>`;
+    html += `<strong>Detected Allergens:</strong><br>`;
+    if (data.matched_ingredients && data.matched_ingredients.length) {
+        html += data.matched_ingredients.join(", ") + "<br>";
+    } else {
+        html += "No ingredients found in DB.<br>";
+    }
+    if (data.detected_allergens && data.detected_allergens.length) {
+        html += data.detected_allergens.join(", ");
+    } else {
+        html += "No allergens detected.";
+    }
+    elem.innerHTML = html;
+    }
+
+    </script>
+
+    
+    
+    <footer>
+        <p>&COPY; 2025 ALLERAY</p>
+    </footer>   
+        
+
+</body>
+</html>
