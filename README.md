@@ -100,8 +100,8 @@ Installation
 Clone the repository:
 
 bash
-git clone https://github.com/yourusername/Platter_Shield.git
-cd Platter_Shield
+git clone https://github.com/yourusername/Alleray.git
+cd Alleray
 Open index_1.02.html in your web browser or serve it using a local web server
 
 Ensure your backend API is running and accessible at the configured endpoint
